@@ -16,7 +16,7 @@
 
 template< class T >
 struct my_ptr_vector : 
-    public boost::ptr_sequence_adapter< std::vector<T*> >
+    public boost::ptr_sequence_adapter< T, std::vector<void*> >
 {
 
 };
@@ -27,17 +27,18 @@ template< class Key, class T, class Pred = std::less<Key>,
 struct my_map : public std::map<Key,T,Pred,Allocator>
 {
     explicit my_map( const Pred&      pred  = Pred(), 
-                     const Allocator& alloc = Allocator() ) 
+                     const Allocator& alloc = Allocator() )
+        : std::map<Key,T,Pred,Allocator>( pred, alloc )
     { }
 };
 
 #include <string>
 struct Foo {};
 
-typedef boost::ptr_map_adapter< my_map<std::string,Foo*> > foo_map;
+typedef boost::ptr_map_adapter< Foo, my_map<std::string,void*> > foo_map;
 
 template< class Key, class T, class Pred = std::less<Key> >
-struct my_ptr_map : public boost::ptr_map_adapter< std::map<Key,T*,Pred> >
+struct my_ptr_map : public boost::ptr_map_adapter< T, std::map<Key,void*,Pred> >
 {
 
 };
@@ -56,6 +57,6 @@ int main()
     m1.insert( s, new Foo );
     m2.insert( s, new Foo );
 
-    
+    return vec.size() == 1 && m1.size() == 1 && m2.size() == 1 ? 0 : 1;
 }
 
