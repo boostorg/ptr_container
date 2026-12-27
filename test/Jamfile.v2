@@ -28,6 +28,7 @@ run incomplete_type_test.cpp /boost/lexical_cast//boost_lexical_cast ;
 run view_example.cpp ;
 run iterator_test.cpp ;
 run tut1.cpp ;
+run tut34.cpp ;
 run indirect_fun.cpp /boost/assign//boost_assign ;
 run serialization.cpp /boost/serialization//boost_serialization : : : <undefined-sanitizer>norecover:<build>no ;
 run no_exceptions.cpp /boost/assign//boost_assign /boost/lexical_cast//boost_lexical_cast ;
